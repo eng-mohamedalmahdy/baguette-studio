@@ -1,0 +1,12 @@
+.vscode/**
+.vscode-test/**
+src/**
+test/**
+scripts/**
+node_modules/**
+dist/test/**
+**/*.map
+tsconfig.json
+package-lock.json
+*.vsix
+.DS_Store

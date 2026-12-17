@@ -1,0 +1,105 @@
+{
+  "name": "baguette-studio",
+  "displayName": "iOS Simulator (Baguette)",
+  "description": "Streams and controls the iOS Simulator inside VS Code, powered by a bundled Baguette (Apache-2.0).",
+  "version": "0.3.1",
+  "publisher": "baguette-studio",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tddworks/baguette"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Debuggers",
+    "Visualization"
+  ],
+  "keywords": [
+    "ios",
+    "simulator",
+    "xcode",
+    "flutter",
+    "kmp",
+    "react-native",
+    "baguette"
+  ],
+  "activationEvents": [
+    "onView:baguette.simulatorView",
+    "onCommand:baguette.openSimulatorPanel"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "baguette-simulator",
+          "title": "iOS Simulator",
+          "icon": "media/simulator-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "baguette-simulator": [
+        {
+          "type": "webview",
+          "id": "baguette.simulatorView",
+          "name": "iOS Simulator"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "baguette.openSimulatorPanel",
+        "title": "Open iOS Simulator in Editor Tab",
+        "category": "iOS Simulator (Baguette)"
+      },
+      {
+        "command": "baguette.refreshSimulators",
+        "title": "Refresh Simulators",
+        "category": "iOS Simulator (Baguette)"
+      }
+    ],
+    "configuration": {
+      "title": "iOS Simulator (Baguette)",
+      "properties": {
+        "baguette.port": {
+          "type": "number",
+          "default": 8421,
+          "minimum": 1024,
+          "maximum": 65535,
+          "description": "Local port used by the bundled baguette server."
+        },
+        "baguette.shutdownOnClose": {
+          "type": "boolean",
+          "default": true,
+          "description": "Shut down a simulator when closing its last device pane."
+        },
+        "baguette.hideSimulatorApp": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically hide Simulator.app on macOS when a debug session or task starts."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "fetch-baguette": "node scripts/fetch-baguette.mjs",
+    "typecheck": "tsc --noEmit",
+    "bundle": "esbuild src/extension.ts --bundle --platform=node --format=cjs --target=node18 --external:vscode --outfile=dist/extension.js --sourcemap && esbuild src/webview/main.ts --bundle --platform=browser --format=iife --target=es2022 --outfile=dist/webview.js --sourcemap",
+    "compile": "npm run typecheck && npm run bundle",
+    "watch": "esbuild src/extension.ts --bundle --platform=node --format=cjs --target=node18 --external:vscode --outfile=dist/extension.js --sourcemap --watch",
+    "test": "esbuild test/coordinates.test.ts --bundle --platform=node --format=cjs --target=node18 --outfile=dist/test/coordinates.test.js && esbuild test/extension.integration.test.ts --bundle --platform=node --format=cjs --target=node18 --outfile=dist/test/extension.integration.test.js && node --test dist/test/coordinates.test.js dist/test/extension.integration.test.js",
+    "vscode:prepublish": "npm run fetch-baguette && npm run compile",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0"
+  }
+}

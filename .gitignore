@@ -5,3 +5,7 @@ build/
 src/main/resources/baguette/*.tar.gz
 .intellijPlatform/
 .DS_Store
+vscode/node_modules/
+vscode/dist/
+vscode/resources/baguette/*.tar.gz
+vscode/*.vsix

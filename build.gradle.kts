@@ -1,4 +1,8 @@
 import java.security.MessageDigest
+import org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     id("org.jetbrains.kotlin.jvm") version "2.4.21"
@@ -6,7 +10,7 @@ plugins {
 }
 
 group = "dev.baguettestudio"
-version = "0.3.0"
+version = "0.3.1"
 
 repositories {
     mavenCentral()
@@ -17,17 +21,39 @@ dependencies {
     intellijPlatform {
         // Build against the locally installed Android Studio.
         local("/Applications/Android Studio.app")
+        pluginVerifier()
     }
 }
 
-kotlin { jvmToolchain(25) }
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.release.set(17)
+}
+
+tasks.withType<KotlinCompile>().configureEach {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
+        apiVersion.set(KotlinVersion.KOTLIN_2_0)
+        jvmDefault.set(JvmDefaultMode.NO_COMPATIBILITY)
+        freeCompilerArgs.add("-Xjdk-release=17")
+    }
+}
 
 intellijPlatform {
     buildSearchableOptions = false
     pluginConfiguration {
         ideaVersion {
-            sinceBuild = "262"
+            sinceBuild = "233"
             untilBuild = provider { null }
+        }
+    }
+    pluginVerification {
+        ides {
+            local("/Applications/Android Studio.app")
         }
     }
 }

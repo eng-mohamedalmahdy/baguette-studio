@@ -16,6 +16,12 @@
     Requires macOS on Apple Silicon and Xcode 26 (iOS 26 simulators). Intel Macs are not supported.
   ]]></description>
   <change-notes><![CDATA[
+    <b>0.3.1</b>
+    <ul>
+      <li>Broadened IDE compatibility back to 2023.3+ (Android Studio Jellyfish through Quail/Canary and IntelliJ IDEA 2023.3+)</li>
+      <li>Compiled for Java 17 bytecode to support both JBR 17 and JBR 21/25 IDEs</li>
+      <li>Eliminated synthetic deprecated/experimental ToolWindowFactory bridge methods</li>
+    </ul>
     <b>0.3.0</b>
     <ul>
       <li>Rotate device and rotate view (this window only) as separate, distinct toolbar buttons</li>

@@ -2,12 +2,13 @@
   "name": "baguette-studio",
   "displayName": "iOS Simulator (Baguette)",
   "description": "Streams and controls the iOS Simulator inside VS Code, powered by a bundled Baguette (Apache-2.0).",
-  "version": "0.3.1",
-  "publisher": "baguette-studio",
+  "version": "0.3.2",
+  "publisher": "LightFeather",
+  "icon": "media/icon.png",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/tddworks/baguette"
+    "url": "https://github.com/eng-mohamedalmahdy/baguette-studio"
   },
   "engines": {
     "vscode": "^1.85.0"
